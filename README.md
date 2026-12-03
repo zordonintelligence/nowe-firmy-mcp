@@ -44,6 +44,20 @@ does not offer.
 
 ---
 
+## Sponsors
+
+Open-source work on this server is funded by our products:
+
+<p align="center">
+  <a href="https://bazafirm.online"><img src="assets/sponsors/bazafirm-online.png" alt="BazaFirm.online — Polish B2B company database" height="56"></a>
+  &nbsp;&nbsp;
+  <a href="https://fabrykaleadow.pl"><img src="assets/sponsors/fabryka-leadow.png" alt="Fabryka Leadów — ready-to-export Polish B2B databases" height="56"></a>
+  &nbsp;&nbsp;
+  <a href="https://prospekting.pl"><img src="assets/sponsors/prospekting.png" alt="Prospekting.pl — CEIDG prospecting feed for Google Sheets" height="56"></a>
+</p>
+
+---
+
 ## 60-second smoke test
 
 Get a key in the panel (**API & MCP**) and call the server with `curl`:

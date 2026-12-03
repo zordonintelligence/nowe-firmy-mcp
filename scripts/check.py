@@ -30,6 +30,7 @@ BANNED = [
 ]
 
 LINK_RE = re.compile(r"\[[^\]]*\]\(([^)\s]+)\)")
+IMG_RE = re.compile(r"<img[^>]+src=\"([^\"]+)\"")
 SKIP_SCHEMES = ("http://", "https://", "mailto:", "#")
 
 
@@ -81,6 +82,12 @@ def check_links(errors: list[str]) -> None:
                 errors.append(
                     f"{path.relative_to(ROOT)}: broken link → {target}"
                 )
+
+        for src in IMG_RE.findall(text):
+            if src.startswith(SKIP_SCHEMES):
+                continue
+            if not (path.parent / src).resolve().exists():
+                errors.append(f"{path.relative_to(ROOT)}: broken image → {src}")
 
 
 def main() -> int:

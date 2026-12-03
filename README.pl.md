@@ -28,7 +28,7 @@ spółki akcyjne i osobowe są w **KRS**. Jeśli sprzedajesz do małych polskich
 rejestrem, który ma znaczenie — i publikuje wpisy **w dniu rejestracji**, często z datą rozpoczęcia
 działalności kilka dni lub tygodni w przyszłości.
 
-Oficjalne API ([`dane.biznes.gov.pl`](https://dane.biznes.gov.pl/), v3) jest darmowe i zwraca
+Oficjalna hurtownia danych CEIDG ([dokumentacja API](https://akademia.biznes.gov.pl/portal/004856), v3) jest darmowa i zwraca
 pojedynczy rekord. Ten serwer to codziennie odświeżane lustro całego rejestru (5 811 942 wpisy na
 2026-12-03) wystawione jako **narzędzia MCP** dla agentów AI, plus filtry, których oficjalne API
 nie ma.

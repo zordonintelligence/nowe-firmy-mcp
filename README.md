@@ -28,7 +28,7 @@ companies, partnerships and joint-stock companies live in **KRS**. If you sell t
 businesses, CEIDG is the register that matters, and it publishes entries **on the day of
 registration**, often with a start date days or weeks in the future.
 
-The official API ([`dane.biznes.gov.pl`](https://dane.biznes.gov.pl/), v3) is free and returns a
+The official CEIDG data warehouse ([API documentation](https://akademia.biznes.gov.pl/portal/004856), v3) is free and returns a
 single record at a time. This server is a daily-refreshed mirror of the whole registry (5.81M
 entries as of 2026-12-03) exposed as **MCP tools** for AI agents, plus filters the official API
 does not offer.

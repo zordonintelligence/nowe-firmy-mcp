@@ -2,8 +2,8 @@
 
 ## Where the data comes from
 
-Entries come from **CEIDG** (Central Register and Information on Economic Activity, `dane.biznes.gov.pl`,
-v3 API) and are refreshed **daily at 07:00 Europe/Warsaw**. The database holds **5 811 942** visible
+Entries come from **CEIDG** (Central Register and Information on Economic Activity) via the official
+data warehouse [API, v3](https://akademia.biznes.gov.pl/portal/004856) and are refreshed **daily at 07:00 Europe/Warsaw**. The database holds **5 811 942** visible
 entries (measured 2026-12-03). On a typical business day **200–500** new businesses are registered
 (weekends are lower).
 

@@ -36,9 +36,8 @@ prospecting session stays far below it.
 The plan caps how many records one call returns (Free: 5, paid: 50). Requesting more is clamped
 silently — read `count` in the response, not the `limit` you sent.
 
-Field-level visibility differs between plans and is enforced server-side, before serialization:
-the HTTP payload never contains fields outside the plan. If a field you need is missing, that is
-the plan boundary — not a bug.
+Field-level visibility differs between plans and is applied server-side. If a field you need is
+missing, that is the plan boundary — not a bug.
 
 ## Keys
 

@@ -1,0 +1,15 @@
+# Documentation license
+
+The documentation in this repository (`README.md`, `docs/`, `examples/` prose, `CHANGELOG.md`)
+is licensed under **Creative Commons Attribution 4.0 International (CC BY 4.0)**.
+
+You may copy, adapt and redistribute it for any purpose, including commercially, provided you
+give appropriate credit to **Zordon Intelligence sp. z o.o.** and link to this repository.
+
+Full legal code: <https://creativecommons.org/licenses/by/4.0/legalcode>
+
+Code samples and client examples (`examples/**/*.py`, `examples/**/*.ts`, shell scripts)
+are licensed under the MIT License — see [LICENSE](LICENSE).
+
+The hosted service (`https://nowe-firmy.pl/api/mcp`) is not covered by either license; its use is
+governed by the terms at <https://nowe-firmy.pl/regulamin>.

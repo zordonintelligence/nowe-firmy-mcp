@@ -1,0 +1,45 @@
+name: Bug report
+description: Something in the MCP server or its documentation is wrong
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not paste your API key. If this is a security issue, email hi@zordonintelligence.pl instead.
+  - type: input
+    id: client
+    attributes:
+      label: Client
+      description: Claude Desktop, Cursor, n8n, custom client — include the version
+      placeholder: Claude Desktop 0.x / macOS 15
+    validations:
+      required: true
+  - type: input
+    id: tool
+    attributes:
+      label: Tool or endpoint
+      placeholder: search_new_companies
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected vs actual
+      description: What you expected, what you got. Include the JSON-RPC error code if present.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Reproduction
+      description: The request shape (arguments only, no key) and, if relevant, the response headers
+      render: json
+    validations:
+      required: true
+  - type: dropdown
+    id: plan
+    attributes:
+      label: Plan
+      options: [Free, Monthly, Yearly / Lifetime, Not sure]
+    validations:
+      required: true

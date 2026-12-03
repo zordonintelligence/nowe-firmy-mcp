@@ -1,0 +1,32 @@
+{
+  "name": "nowe-firmy MCP — search new companies",
+  "nodes": [
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://nowe-firmy.pl/api/mcp",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "Content-Type", "value": "application/json" },
+            { "name": "Accept", "value": "application/json, text/event-stream" },
+            { "name": "Authorization", "value": "Bearer nf_live_your_key" }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"search_new_companies\",\"arguments\":{\"pkdSections\":[\"62\"],\"datePreset\":\"last7\",\"hasEmail\":true,\"limit\":5}}}",
+        "options": {}
+      },
+      "name": "Search new companies",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [0, 0],
+      "id": "0f8a1c2e-nowe-firmy-mcp"
+    }
+  ],
+  "connections": {},
+  "settings": { "executionOrder": "v1" },
+  "active": false,
+  "pinData": {}
+}

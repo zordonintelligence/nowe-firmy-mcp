@@ -1,0 +1,29 @@
+name: Integration question
+description: You are wiring the MCP server into a tool and need help
+labels: ["integration"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Before opening an issue, run the smoke test from the README — it rules out key and scope problems.
+  - type: input
+    id: stack
+    attributes:
+      label: Your stack
+      placeholder: n8n + HubSpot / LangChain / custom Python worker
+    validations:
+      required: true
+  - type: textarea
+    id: flow
+    attributes:
+      label: What you are trying to build
+      description: One paragraph is enough. Mention which tools you plan to call.
+    validations:
+      required: true
+  - type: textarea
+    id: blocked
+    attributes:
+      label: Where you are stuck
+      description: Paste the error or describe the unexpected result (no keys, please)
+    validations:
+      required: true

@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "nowe-firmy": {
+      "type": "http",
+      "url": "https://nowe-firmy.pl/api/mcp",
+      "headers": {
+        "Authorization": "Bearer nf_live_your_key"
+      }
+    }
+  }
+}

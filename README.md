@@ -49,11 +49,11 @@ does not offer.
 Open-source work on this server is funded by our products:
 
 <p align="center">
-  <a href="https://bazafirm.online"><img src="assets/sponsors/bazafirm-online.png" alt="BazaFirm.online — Polish B2B company database" height="56"></a>
+  <a href="https://bazafirm.online/?utm_source=github&utm_medium=repo&utm_campaign=nowe-firmy-mcp"><img src="assets/sponsors/bazafirm-online.png" alt="BazaFirm.online — Polish B2B company database" height="56"></a>
   &nbsp;&nbsp;
-  <a href="https://fabrykaleadow.pl"><img src="assets/sponsors/fabryka-leadow.png" alt="Fabryka Leadów — ready-to-export Polish B2B databases" height="56"></a>
+  <a href="https://fabrykaleadow.pl/?utm_source=github&utm_medium=repo&utm_campaign=nowe-firmy-mcp"><img src="assets/sponsors/fabryka-leadow.png" alt="Fabryka Leadów — ready-to-export Polish B2B databases" height="56"></a>
   &nbsp;&nbsp;
-  <a href="https://prospekting.pl"><img src="assets/sponsors/prospekting.png" alt="Prospekting.pl — CEIDG prospecting feed for Google Sheets" height="56"></a>
+  <a href="https://prospekting.pl/?utm_source=github&utm_medium=repo&utm_campaign=nowe-firmy-mcp"><img src="assets/sponsors/prospekting.png" alt="Prospekting.pl — CEIDG prospecting feed for Google Sheets" height="56"></a>
 </p>
 
 ---

@@ -51,9 +51,8 @@ passed straight into `search_new_companies`.
 - Roughly **21%** of entries declare a phone or e-mail; use `hasPhone` / `hasEmail` / `hasWebsite`
   to search only those.
 - A declared address is the **registered** address, not necessarily where the business operates.
-- Field visibility depends on the plan and is enforced server-side: on the Free plan the
-  identifiers, owner name, street, contact channels and the CEIDG link are masked. The exact
-  table is in [limits and plans](limits-and-plans.md#field-visibility).
+- Field-level visibility and the number of records per call depend on the plan and are enforced
+  server-side — see [limits and plans](limits-and-plans.md).
 
 ## RODO / GDPR
 

@@ -132,11 +132,11 @@ Full argument reference: [`docs/tools.md`](docs/tools.md).
 
 ## Limits
 
-| Plan | Tool calls / day | Rows per response | Field access | Mini-CRM | Key scopes |
-|---|---|---|---|---|---|
-| Free | 50 | 5 | reduced | — | `firms:read` |
-| Monthly | 500 | 50 | full | yes | `firms:read`, `crm:read`, `crm:write` |
-| Yearly / Lifetime | 1 500 | 50 | full | yes | `firms:read`, `crm:read`, `crm:write` |
+| Plan | Tool calls / day | Rows per response | Mini-CRM | Key scopes |
+|---|---|---|---|---|
+| Free | 50 | 5 | — | `firms:read` |
+| Monthly | 500 | 50 | yes | `firms:read`, `crm:read`, `crm:write` |
+| Yearly / Lifetime | 1 500 | 50 | yes | `firms:read`, `crm:read`, `crm:write` |
 
 - Burst limit: **60 tool calls per minute**.
 - Headers on every call: `X-RateLimit-Limit`, `X-RateLimit-Remaining`,
@@ -156,10 +156,9 @@ Details: [`docs/limits-and-plans.md`](docs/limits-and-plans.md).
 - The server returns only entries marked as visible under our RODO procedure.
 - **Contact details are declared by the entrepreneur in CEIDG. We do not verify them.**
   Roughly **21%** of entries declare a phone or e-mail — filters let you ask only for those.
-- The Free plan is for **evaluation**: 5 records per call, and these fields are masked
-  server-side — NIP, REGON, owner name, street, e-mail, phone, website and the CEIDG link.
-  Company name, city, voivodeship, PKD, status and start date stay visible.
-- Paid plans return complete records, 50 rows per call, and the Mini-CRM tools.
+- The Free plan is for **evaluation**: 5 records per call, not production lead workflows.
+  Paid plans return up to 50 rows per call and the Mini-CRM tools.
+- Field-level access is enforced server-side and differs between plans.
 - **`datePreset: "upcoming"`** returns businesses with a future start date — registered, not yet
   operating. This is the field most lead databases do not expose.
 

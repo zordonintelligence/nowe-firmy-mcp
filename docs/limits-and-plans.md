@@ -31,25 +31,14 @@ prospecting session stays far below it.
 - `initialize`, `tools/list`, `resources/*`, `prompts/*` — free.
 - A tool result with `isError: true` — **refunded**; validation errors cost nothing.
 
-## Field visibility
+## Records per response
 
-Free-plan responses are redacted **on the server**, before serialization (ADR-004). Redaction is
-not a client-side trick: the HTTP payload never contains the fields below.
+The plan caps how many records one call returns (Free: 5, paid: 50). Requesting more is clamped
+silently — read `count` in the response, not the `limit` you sent.
 
-| Field | Free | Paid |
-|---|---|---|
-| Company name, city, voivodeship, PKD, status, start date | visible | visible |
-| `nip` | `123 ••• •• ••` | full |
-| `regon` | `123 ••••••` | full |
-| `imie` / `nazwisko` | first letter + dots | full |
-| `ulica` | `ul. ••••••••` | full |
-| `email` | `j••••••••@p•••••••.pl` | full |
-| `telefon` | `601 ••• •••` | full |
-| `stronaWww` | `https://p••••••.pl` | full |
-| `linkCeidg` | `#locked` | full |
-
-If a field you need is masked, that is the plan boundary — not a bug. Paid plans return complete
-records, 50 rows per call, and the Mini-CRM tools.
+Field-level visibility differs between plans and is enforced server-side, before serialization:
+the HTTP payload never contains fields outside the plan. If a field you need is missing, that is
+the plan boundary — not a bug.
 
 ## Keys
 

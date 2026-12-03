@@ -9,3 +9,4 @@ First public release of the documentation.
   `docs/errors.md`.
 - Examples: Python (stdlib), TypeScript (fetch), shell, n8n workflow.
 - CI: JSON validity, Python syntax, internal link checks, claims guard.
+- Full Polish translation: `README.pl.md`, linked from the English README.

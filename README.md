@@ -1,5 +1,7 @@
 # nowe-firmy-mcp
 
+**English** · [Polski](README.pl.md)
+
 **MCP server for the Polish business registry (CEIDG).** Query **5.81 million** sole
 proprietorships — including companies registered today and businesses that have **not started
 operating yet** — from Claude, Cursor, or any MCP client.
@@ -293,25 +295,3 @@ Code and examples: **MIT**. Documentation: **CC BY 4.0**.
 Publisher: Zordon Intelligence sp. z o.o. (KRS 0001190915, NIP 7252358503).
 
 ---
-
-## Polski — skrót
-
-**Serwer MCP do bazy CEIDG** dla agentów AI (Claude Desktop, Cursor, n8n, własne integracje).
-Baza: **5,81 mln wpisów CEIDG**, odświeżana codziennie o **7:00**. Wyszukiwanie firm po nazwie,
-NIP, miejscowości, kodzie PKD, branży (`resolve_industry_pkd`), województwie i statusie; filtr
-dostępności kontaktu (telefon / e-mail / strona WWW).
-
-**Firmy z przyszłą datą startu.** `datePreset: "upcoming"` zwraca podmioty już zarejestrowane,
-które jeszcze nie rozpoczęły działalności — lead zanim pojawi się konkurencja.
-
-**Dla kogo:** biura rachunkowe, agencje marketingowe i WWW, leasing i ubezpieczenia, dostawcy
-SaaS/POS, zespoły outboundu budujące agentów prospectingowych.
-
-- Plan darmowy: 50 wywołań dziennie, 5 rekordów w odpowiedzi.
-- Plany płatne: 500–1 500 wywołań dziennie, 50 rekordów, Mini-CRM (listy, etapy lejka, notatki).
-- Dane kontaktowe pochodzą z deklaracji przedsiębiorcy w CEIDG — **nie weryfikujemy ich**;
-  ok. 21% wpisów deklaruje telefon lub e-mail.
-- CEIDG obejmuje jednoosobowe działalności (JDG); spółki z KRS nie są przedmiotem tego serwera.
-
-Dokumentacja: [`docs/`](docs/). Cennik: <https://nowe-firmy.pl/cennik>.
-Produkt i REST API: <https://nowe-firmy.pl/api/>.

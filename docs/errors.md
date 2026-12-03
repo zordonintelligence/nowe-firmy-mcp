@@ -16,7 +16,6 @@
 |---|---|---|
 | `-32029` | tool burst, request burst, or daily quota exhausted | not consumed |
 | `-32002` | key lacks the scope for this tool (HTTP 200) | not consumed |
-| `-32602` | invalid params / arguments | not consumed |
 | `-32601` | unknown protocol method | not consumed |
 | `-32602` | unknown tool name or invalid arguments | not consumed |
 | `-32700` | malformed JSON | not consumed |

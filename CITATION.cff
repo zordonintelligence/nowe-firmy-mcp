@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this software or its data in a publication, please cite it as below."
+title: "nowe-firmy-mcp — MCP server for the Polish CEIDG registry"
+abstract: >-
+  Model Context Protocol server exposing a daily-refreshed mirror of the Polish CEIDG registry
+  (5.81 million sole proprietorships) as AI-agent tools: search by PKD, industry, location and
+  registration date, upcoming businesses with a future start date, company dossiers, and a
+  Mini-CRM for saved leads.
+authors:
+  - name: "Zordon Intelligence sp. z o.o."
+    website: "https://www.zordon.pro/"
+version: 0.1.0
+date-released: 2026-12-03
+license: MIT
+type: software
+repository-code: "https://github.com/zordonintelligence/nowe-firmy-mcp"
+url: "https://nowe-firmy.pl/api/"
+keywords:
+  - CEIDG
+  - Polish business registry
+  - MCP
+  - Model Context Protocol
+  - lead generation
+  - business data

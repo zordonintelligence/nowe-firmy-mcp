@@ -18,6 +18,32 @@ Auth       Authorization: Bearer <key>   or   x-api-key: <key>
 
 ---
 
+## What is CEIDG?
+
+**CEIDG** (Central Register and Information on Economic Activity) is Poland's official registry of
+**sole proprietorships** — `JDG`, one-person businesses. It is *not* the company register: limited
+companies, partnerships and joint-stock companies live in **KRS**. If you sell to small Polish
+businesses, CEIDG is the register that matters, and it publishes entries **on the day of
+registration**, often with a start date days or weeks in the future.
+
+The official API ([`dane.biznes.gov.pl`](https://dane.biznes.gov.pl/), v3) is free and returns a
+single record at a time. This server is a daily-refreshed mirror of the whole registry (5.81M
+entries as of 2026-12-03) exposed as **MCP tools** for AI agents, plus filters the official API
+does not offer.
+
+## Why this server
+
+| Need | What you get here |
+|---|---|
+| "Who registered this week in my industry?" | `datePreset: "last7"` + PKD / industry / voivodeship filters |
+| "Who is about to open?" | `datePreset: "upcoming"` — businesses with a **future start date** |
+| "Only companies I can actually call" | `hasPhone` / `hasEmail` / `hasWebsite` filters |
+| "Give my agent this data, not a CSV" | 10 MCP tools, resources and prompts; works with Claude, Cursor, n8n |
+| "Keep the leads I pick" | Mini-CRM lists, pipeline stages, notes (paid plans) |
+| "Freshness" | Full refresh daily at **07:00 Europe/Warsaw** |
+
+---
+
 ## 60-second smoke test
 
 Get a key in the panel (**API & MCP**) and call the server with `curl`:
@@ -107,6 +133,18 @@ More clients (Python, TypeScript) live in [`examples/`](examples/).
 
 ---
 
+## Example prompts
+
+Paste these into Claude, Cursor or any MCP client after connecting the server:
+
+- "Find IT companies (`PKD 62`) registered in Mazowieckie in the last 7 days that declared a phone number."
+- "Show businesses in my industry that registered but have **not started operating yet**."
+- "Open the dossier for NIP `<nip>` and summarise the PKD profile."
+- "Save the 10 best matches to a Mini-CRM list called `Q1 outbound` and set their stage to `TO_CONTACT`."
+- "Which voivodeships have the most new registrations in my PKD this month?"
+
+---
+
 ## Tools
 
 | Tool | Scope | What it does |
@@ -166,6 +204,44 @@ Data model, statuses and RODO notes: [`docs/data-model.md`](docs/data-model.md).
 
 ---
 
+## FAQ
+
+**Is there an official CEIDG API?**
+Yes — `dane.biznes.gov.pl` (v3), free, maintained by the state. It returns records by NIP/REGON and
+limited search. This server adds a daily-refreshed full mirror, PKD/industry/location filters,
+"upcoming" businesses and MCP transport.
+
+**Do I need an API key?**
+Yes. Create a free key in the panel (**API & MCP**): 50 tool calls per day, 5 records per response.
+
+**Does it work with Claude Desktop and Cursor?**
+Yes — copy-paste configuration is in this README, and there are Python, TypeScript and n8n examples
+in [`examples/`](examples/).
+
+**Can I find companies that have not started operating yet?**
+Yes. `datePreset: "upcoming"` returns entries with a future start date — registered, not yet open.
+This is the field most lead databases do not expose.
+
+**Are phone numbers and e-mails verified?**
+No. They are declared by the entrepreneur in CEIDG. Roughly 21% of entries declare a phone or
+e-mail; filters let you search only those. Treat contact data as unverified until you reach the
+person.
+
+**Is this KRS or CEIDG?**
+CEIDG only — sole proprietorships. Companies registered in KRS (sp. z o.o., S.A., partnerships)
+are out of scope for this server.
+
+**What are the limits?**
+60 tool calls per minute, plus a daily quota: 50 (Free), 500 (Monthly), 1 500 (Yearly/Lifetime).
+Exceeding the daily quota returns JSON-RPC `-32029`; validation errors are refunded.
+
+**Can I use the data commercially?**
+The data describes real businesses, many of them natural persons. Use it with a lawful basis,
+do not resell or bulk-copy the registry, and honour opt-outs. See
+[data model & RODO](docs/data-model.md).
+
+---
+
 ## Errors
 
 | Symptom | Cause | Fix |
@@ -203,12 +279,22 @@ Publisher: Zordon Intelligence sp. z o.o. (KRS 0001190915, NIP 7252358503).
 
 ## Polski — skrót
 
-Serwer MCP do bazy **CEIDG**: 5,81 mln firm, aktualizacja codziennie o 7:00, filtr firm
-z przyszłą datą startu (`datePreset: "upcoming"`), kody PKD, województwa, statusy i dostępność
-kontaktu. Działa z Claude Desktop, Cursorem i n8n; klucz tworzysz w panelu (**API i MCP**).
+**Serwer MCP do bazy CEIDG** dla agentów AI (Claude Desktop, Cursor, n8n, własne integracje).
+Baza: **5,81 mln wpisów CEIDG**, odświeżana codziennie o **7:00**. Wyszukiwanie firm po nazwie,
+NIP, miejscowości, kodzie PKD, branży (`resolve_industry_pkd`), województwie i statusie; filtr
+dostępności kontaktu (telefon / e-mail / strona WWW).
 
-- Plan darmowy: 50 wywołań dziennie, 5 rekordów w odpowiedzi, kontakt zamaskowany.
-- Plany płatne: 500–1 500 wywołań dziennie, 50 rekordów, pełne dane kontaktowe, Mini-CRM.
-- Dane kontaktowe pochodzą z deklaracji przedsiębiorcy w CEIDG — **nie weryfikujemy ich**.
+**Firmy z przyszłą datą startu.** `datePreset: "upcoming"` zwraca podmioty już zarejestrowane,
+które jeszcze nie rozpoczęły działalności — lead zanim pojawi się konkurencja.
 
-Pełna dokumentacja: [`docs/`](docs/). Cennik: <https://nowe-firmy.pl/cennik>.
+**Dla kogo:** biura rachunkowe, agencje marketingowe i WWW, leasing i ubezpieczenia, dostawcy
+SaaS/POS, zespoły outboundu budujące agentów prospectingowych.
+
+- Plan darmowy: 50 wywołań dziennie, 5 rekordów w odpowiedzi.
+- Plany płatne: 500–1 500 wywołań dziennie, 50 rekordów, Mini-CRM (listy, etapy lejka, notatki).
+- Dane kontaktowe pochodzą z deklaracji przedsiębiorcy w CEIDG — **nie weryfikujemy ich**;
+  ok. 21% wpisów deklaruje telefon lub e-mail.
+- CEIDG obejmuje jednoosobowe działalności (JDG); spółki z KRS nie są przedmiotem tego serwera.
+
+Dokumentacja: [`docs/`](docs/). Cennik: <https://nowe-firmy.pl/cennik>.
+Produkt i REST API: <https://nowe-firmy.pl/api/>.

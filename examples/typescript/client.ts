@@ -32,6 +32,8 @@ async function rpc(method: string, params?: unknown, id = 1): Promise<JsonRpcRes
   const remaining = response.headers.get("x-quota-daily-remaining");
   if (remaining) console.error(`[quota remaining: ${remaining}]`);
 
+  // The server currently answers application/json; the SSE branch keeps the client
+  // compatible with Streamable HTTP servers that stream.
   const contentType = response.headers.get("content-type") ?? "";
   const raw = await response.text();
 
@@ -50,8 +52,15 @@ async function rpc(method: string, params?: unknown, id = 1): Promise<JsonRpcRes
 async function main(): Promise<void> {
   if (!KEY) throw new Error("Set NF_KEY (panel: API & MCP)");
 
-  const tools = await rpc("tools/list");
-  console.log("tools:", tools.result?.tools?.map((tool) => tool.name).join(", "));
+  const unwrap = (payload: JsonRpcResponse) => {
+    if (payload.error) {
+      throw new Error(`JSON-RPC ${payload.error.code}: ${payload.error.message}`);
+    }
+    return payload.result;
+  };
+
+  const tools = unwrap(await rpc("tools/list"));
+  console.log("tools:", tools?.tools?.map((tool) => tool.name).join(", "));
 
   const result = await rpc(
     "tools/call",
@@ -62,7 +71,7 @@ async function main(): Promise<void> {
     2,
   );
 
-  const payload = result.result?.structuredContent;
+  const payload = unwrap(result)?.structuredContent;
   if (!payload) throw new Error("unexpected response shape");
 
   console.log(`found ${payload.count} companies (hasMore=${payload.hasMore})`);

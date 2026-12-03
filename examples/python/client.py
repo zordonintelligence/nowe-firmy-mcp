@@ -47,6 +47,8 @@ def rpc(method: str, params: dict | None = None, req_id: int = 1) -> dict:
     if quota:
         print(f"[quota remaining: {quota}]", file=sys.stderr)
 
+    # The server currently answers application/json; the SSE branch keeps the client
+    # compatible with Streamable HTTP servers that stream.
     if "text/event-stream" in content_type:
         for line in reversed(raw.splitlines()):
             if line.startswith("data:"):
@@ -60,8 +62,14 @@ def main() -> None:
     if not KEY:
         sys.exit("Set NF_KEY (panel: API & MCP)")
 
-    tools = rpc("tools/list")
-    names = [tool["name"] for tool in tools["result"]["tools"]]
+    def unwrap(payload: dict) -> dict:
+        if "error" in payload:
+            err = payload["error"]
+            sys.exit(f"JSON-RPC {err.get('code')}: {err.get('message')}")
+        return payload["result"]
+
+    listed = unwrap(rpc("tools/list"))
+    names = [tool["name"] for tool in listed["tools"]]
     print("tools:", ", ".join(names))
 
     result = rpc(
@@ -78,7 +86,7 @@ def main() -> None:
         req_id=2,
     )
 
-    payload = result["result"]["structuredContent"]
+    payload = unwrap(result)["structuredContent"]
     print(f"found {payload['count']} companies (hasMore={payload['hasMore']})")
     for company in payload["companies"]:
         print(f"- {company.get('nazwaFirmy')} | {company.get('miasto')} | {company.get('status')}")

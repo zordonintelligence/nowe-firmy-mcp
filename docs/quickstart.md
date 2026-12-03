@@ -70,7 +70,7 @@ Read the payload from `result.structuredContent`:
 | `401 Unauthorized` | key missing or wrong header | send `Authorization: Bearer <key>` or `x-api-key: <key>` |
 | `tools/list` is `[]` | key has no valid scopes | create a new key |
 | `-32029` | daily quota exhausted | wait for the next Europe/Warsaw day, or upgrade |
-| `429` | more than 60 calls in a minute | back off and retry |
+| `429` | tool burst (25/min), request burst (60/min) or daily quota | back off; check `X-Quota-Daily-Remaining` |
 | Empty `companies` | filters too narrow | start with `get_market_facets`, then widen |
 
-Every response carries `X-Quota-Daily-Remaining` — read it instead of guessing.
+Every `tools/call` response carries `X-Quota-Daily-Remaining` — read it instead of guessing.

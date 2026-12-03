@@ -12,18 +12,21 @@ The daily counter resets at midnight **Europe/Warsaw**, not UTC.
 
 ## Burst limit
 
-**60 tool calls per minute**, counted across all keys of an organization. Exceeding it returns
-HTTP `429` and JSON-RPC `-32000`. The limit protects the database from agent loops; a normal
-prospecting session stays far below it.
+Two ceilings, both **per API key** (not per organization — five keys mean five budgets):
+
+- **25 `tools/call` per minute** — the heavy path, one query against a 5.8M-row table.
+- **60 requests per minute** overall, protocol methods included.
+
+Exceeding either returns HTTP `429` and JSON-RPC `-32029` with `Retry-After`. A normal prospecting
+session stays far below both.
 
 ## Headers
 
 | Header | Present on | Meaning |
 |---|---|---|
-| `X-RateLimit-Limit` | every request | per-minute limit (60) |
-| `X-RateLimit-Remaining` | every request | calls left in the current minute |
-| `X-Quota-Daily-Limit` | tool calls | daily limit for the plan |
-| `X-Quota-Daily-Remaining` | tool calls | calls left today |
+| `X-RateLimit-Limit` | every request | overall per-minute limit (60) |
+| `X-RateLimit-Remaining` | every request | requests left in the current minute |
+| `X-Quota-Daily-Limit` / `-Remaining` | `tools/call` | daily tool-call budget |
 
 ## What consumes quota
 

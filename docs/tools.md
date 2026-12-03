@@ -27,7 +27,7 @@ includes `oczekuje` (registered, not yet operating).
 | `zawody` | string[] | industry slugs from `resolve_industry_pkd` |
 | `statuses` | enum[] | `aktywny`, `oczekuje`, `zawieszony`, `wykreslony` |
 | `status` | string | single status or `all` |
-| `datePreset` | enum | `all`, `upcoming`, `last7`, `last30` — filters the registration date |
+| `datePreset` | enum | `all`, `upcoming` (start date today…+30 days), `last7`, `last30` — filters the **business start date** (`dataRozpoczęcia`) |
 | `hasPhone` / `hasEmail` / `hasWebsite` | boolean | require a declared contact channel |
 | `sortBy` | enum | `dataRozpoczecia` (default) or `nip` |
 | `sortDir` | enum | `asc` / `desc` (default `desc`) |

@@ -151,8 +151,8 @@ More clients (Python, TypeScript) live in [`examples/`](examples/).
 
 Paste these into Claude, Cursor or any MCP client after connecting the server:
 
-- "Find IT companies (`PKD 62`) registered in Mazowieckie in the last 7 days that declared a phone number."
-- "Show businesses in my industry that registered but have **not started operating yet**."
+- "Find IT companies (`PKD 62`) that started operating in Mazowieckie in the last 7 days and declared a phone number."
+- "Show businesses in my industry that are registered but have **not started operating yet** (next 30 days)."
 - "Open the dossier for NIP `<nip>` and summarise the PKD profile."
 - "Save the 10 best matches to a Mini-CRM list called `Q1 outbound` and set their stage to `TO_CONTACT`."
 - "Which voivodeships have the most new registrations in my PKD this month?"
@@ -190,7 +190,7 @@ Full argument reference: [`docs/tools.md`](docs/tools.md).
 | Monthly | 500 | 50 | yes | `firms:read`, `crm:read`, `crm:write` |
 | Yearly / Lifetime | 1 500 | 50 | yes | `firms:read`, `crm:read`, `crm:write` |
 
-- Burst limit: **60 tool calls per minute**.
+- Burst limit: **25 tool calls per minute** (and 60 requests per minute overall, tools included).
 - Headers on every call: `X-RateLimit-Limit`, `X-RateLimit-Remaining`,
   `X-Quota-Daily-Limit`, `X-Quota-Daily-Remaining`.
 - Exceeding the daily quota returns JSON-RPC error `-32029`.
@@ -233,8 +233,9 @@ Yes — copy-paste configuration is in this README, and there are Python, TypeSc
 in [`examples/`](examples/).
 
 **Can I find companies that have not started operating yet?**
-Yes. `datePreset: "upcoming"` returns entries with a future start date — registered, not yet open.
-This is the field most lead databases do not expose.
+Yes, within a 30-day window: `datePreset: "upcoming"` returns businesses whose start date is
+between today and today + 30 days — registered, not yet open. The window is capped to skip corrupt
+CEIDG dates (typos like 2923 or 2040).
 
 **Are phone numbers and e-mails verified?**
 No. They are declared by the entrepreneur in CEIDG. Roughly 21% of entries declare a phone or
@@ -246,7 +247,7 @@ CEIDG only — sole proprietorships. Companies registered in KRS (sp. z o.o., S.
 are out of scope for this server.
 
 **What are the limits?**
-60 tool calls per minute, plus a daily quota: 50 (Free), 500 (Monthly), 1 500 (Yearly/Lifetime).
+25 tool calls per minute (60 requests/min overall), plus a daily quota: 50 (Free), 500 (Monthly), 1 500 (Yearly/Lifetime).
 Exceeding the daily quota returns JSON-RPC `-32029`; validation errors are refunded.
 
 **Can I use the data commercially?**
@@ -260,10 +261,12 @@ do not resell or bulk-copy the registry, and honour opt-outs. See
 
 | Symptom | Cause | Fix |
 |---|---|---|
-| `401` / `403` | Missing or invalid key | Create a key in **Panel → API & MCP** |
+| `401` | Missing, invalid or expired key | Create a key in **Panel → API & MCP** |
+| `403` | Organization blocked or disallowed `Origin` | Check the organization status; browser clients must call from `nowe-firmy.pl` |
 | Empty `tools/list` | Key has no valid scopes (old keys) | Create a new key — new keys get `firms:read` by default |
 | `-32029` | Daily quota exhausted | Wait until the next day (Europe/Warsaw) or upgrade |
-| `429` / `-32000` | More than 60 calls in a minute | Back off and retry |
+| `429` / `-32029` | Tool burst (25/min) or daily quota exhausted | Back off; check `X-Quota-Daily-Remaining` |
+| `-32002` (HTTP 200) | Key lacks the required scope | Use a key with `crm:read` / `crm:write` |
 | `-32602` | Invalid arguments | Check `docs/tools.md` — validation errors are refunded |
 
 Full list: [`docs/errors.md`](docs/errors.md).

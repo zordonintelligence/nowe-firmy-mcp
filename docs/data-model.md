@@ -36,8 +36,14 @@ the full record plus `pkdDetails` and `crmState`.
 - **`zawieszony`** — suspended activity.
 - **`wykreslony`** — removed from the registry.
 
-`datePreset` filters on the **registration date** (`dataPowstania`):
-`upcoming` (from today), `last7`, `last30`, `all`.
+`datePreset` filters on the **business start date** (`dataRozpoczęcia`, stored as `dataPowstania`):
+
+- `upcoming` — start date between today and today + 30 days (window capped to skip corrupt CEIDG dates),
+- `last7` / `last30` — start date within the last 7 or 30 days,
+- `all` — no date filter.
+
+Registration date and start date are different fields in CEIDG; a business can be registered today
+and start in three weeks.
 
 ## PKD codes
 

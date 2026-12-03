@@ -12,4 +12,4 @@ Code samples and client examples (`examples/**/*.py`, `examples/**/*.ts`, shell 
 are licensed under the MIT License — see [LICENSE](LICENSE).
 
 The hosted service (`https://nowe-firmy.pl/api/mcp`) is not covered by either license; its use is
-governed by the terms at <https://nowe-firmy.pl/regulamin>.
+governed by the terms at <https://nowe-firmy.pl/regulamin-swiadczenia-uslug/>.

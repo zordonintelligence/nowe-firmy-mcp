@@ -33,11 +33,23 @@ prospecting session stays far below it.
 
 ## Field visibility
 
-Free-plan responses are redacted **on the server**, before serialization, following ADR-004.
-Redaction is not a client-side trick: the HTTP payload never contains fields outside the plan.
-If a field you need is absent, that is the plan boundary — not a bug.
+Free-plan responses are redacted **on the server**, before serialization (ADR-004). Redaction is
+not a client-side trick: the HTTP payload never contains the fields below.
 
-Paid plans return full records, 50 rows per call, and the Mini-CRM tools.
+| Field | Free | Paid |
+|---|---|---|
+| Company name, city, voivodeship, PKD, status, start date | visible | visible |
+| `nip` | `123 ••• •• ••` | full |
+| `regon` | `123 ••••••` | full |
+| `imie` / `nazwisko` | first letter + dots | full |
+| `ulica` | `ul. ••••••••` | full |
+| `email` | `j••••••••@p•••••••.pl` | full |
+| `telefon` | `601 ••• •••` | full |
+| `stronaWww` | `https://p••••••.pl` | full |
+| `linkCeidg` | `#locked` | full |
+
+If a field you need is masked, that is the plan boundary — not a bug. Paid plans return complete
+records, 50 rows per call, and the Mini-CRM tools.
 
 ## Keys
 

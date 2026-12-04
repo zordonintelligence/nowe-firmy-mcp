@@ -1,5 +1,7 @@
 # nowe-firmy-mcp
 
+[![nowe-firmy-mcp MCP server](https://glama.ai/mcp/servers/zordonintelligence/nowe-firmy-mcp/badges/score.svg)](https://glama.ai/mcp/servers/zordonintelligence/nowe-firmy-mcp)
+
 **English** · [Polski](README.pl.md)
 
 **MCP server for the Polish business registry (CEIDG).** Query **5.81 million** sole

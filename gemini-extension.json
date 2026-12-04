@@ -1,0 +1,23 @@
+{
+  "name": "nowe-firmy",
+  "version": "1.0.0",
+  "description": "Search the Polish business registry (CEIDG): 5.81M companies, 200-500 new registrations every working day. Find companies by NIP, name, city or PKD industry code, and build CRM-ready prospect lists.",
+  "settings": [
+    {
+      "name": "nowe-firmy API key",
+      "description": "Your key from https://nowe-firmy.pl/app (free tier: 5 searches per day, no card).",
+      "envVar": "NOWE_FIRMY_API_KEY",
+      "sensitive": true
+    }
+  ],
+  "mcpServers": {
+    "nowe-firmy": {
+      "description": "Hosted nowe-firmy.pl MCP server over Streamable HTTP; uses NOWE_FIRMY_API_KEY as a bearer token.",
+      "type": "http",
+      "url": "https://nowe-firmy.pl/api/mcp",
+      "headers": {
+        "Authorization": "Bearer ${NOWE_FIRMY_API_KEY}"
+      }
+    }
+  }
+}
